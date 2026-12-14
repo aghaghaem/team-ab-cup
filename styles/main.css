@@ -1,0 +1,78 @@
+@font-face {
+  font-family: Vazirmatn;
+  src: url('./vazirmatn.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0c3038;
+  --fg: #fff7e9;
+  --muted: #b7d4d0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  /* A game canvas handles its own gestures; the browser must not also scroll,
+     zoom, or fire a 300ms tap delay on top of them. */
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The night mode keeps the page behind the game dark, so no bright edge shows
+   around the picture. */
+html.night,
+html.night body {
+  background: #0d1b2a;
+}
+
+/* Phaser creates the canvas inside this element and sizes it to match. */
+#stage {
+  position: absolute;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#stage canvas {
+  display: block;
+  position: relative;
+}
+
+#stage:has(canvas) .loading-game {
+  display: none;
+}
+
+.loading-game {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  background: radial-gradient(ellipse at center, #1d5b5e, var(--bg) 69%);
+  color: var(--fg);
+  font-family: Vazirmatn, system-ui, sans-serif;
+  direction: rtl;
+}
+
+.loading-game strong {
+  font-size: clamp(2.4rem, 11vw, 4rem);
+}
+
+.loading-game span {
+  color: var(--muted);
+}
